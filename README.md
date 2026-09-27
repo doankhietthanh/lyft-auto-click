@@ -69,6 +69,11 @@ instantClick = waitNext 0 ms
 - `search_this_area` được quét liên tục với timeout 1200 ms, loại bỏ vòng lặp thủ công và khoảng trễ chết `wait()`.
 - `postSearchRideParam` (700 ms) kết hợp cả thời gian chờ API phản hồi lẫn quét liên tục; ngay khi chuyến xuất hiện sẽ click ngay lập tức thay vì sleep mù cố định.
 - `btn_reserve` và `btn_reserve_confirm` có cấu hình timeout riêng 500 ms và scan rate 20 (quét liên tục 50 ms/lần) để phản hồi ngay khi nút xuất hiện, kết hợp `instantClick` (`CParam.waitNext(0)`) loại bỏ hoàn toàn độ trễ 100 ms giữa các lần click.
+- Fallback màn Reserve: sau khi mở chuyến, `completeReservation()` thử lại tối đa
+  `reserveAttempts` lần (mỗi lần tối đa 500 ms cho Reserve và 500 ms cho Confirm) thay vì quay về vòng swipe ngay.
+  Nếu popup Confirm đã hiện từ tap trước, script bấm Confirm luôn.
+- Guard trước mỗi lần vuốt: `recoverReserveScreen()` dò `btn_reserve` 50 ms; nếu
+  vẫn đang kẹt ở màn chi tiết thì bấm Reserve/Confirm tiếp thay vì vuốt.
 - Tất cả thao tác tìm/nhấn yêu cầu điểm tương đồng tối thiểu 0.85.
 - `search_this_area` dùng vùng riêng `Region.deviceReg().middle()`, tức khu
   vực trung tâm màn hình.

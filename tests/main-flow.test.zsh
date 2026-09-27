@@ -62,11 +62,24 @@ fi
 
 passed=$((passed + 1))
 
-assert_match 'if \(!popupRegion\.click\("btn_reserve_confirm", btnConfirmParam' 'confirmation-click failure must not report success'
+assert_match 'if \(popupRegion\.click\("btn_reserve_confirm", btnConfirmParam' 'success must require the confirmation click'
+assert_match 'while \(attempt < reserveAttempts\)' 'reserve screen must retry before returning to the swipe loop'
 assert_match 'return completeReservation\(\)' 'a triggered reservation must conclude without falling through to search area'
 assert_not_match 'if \(completeReservation\(\)\)' 'a failed reservation must not repeat stale ride detection'
 assert_match 'wait\(swipeSettleDelay\)' 'Search Area must wait for the swipe animation to settle'
 assert_not_match 'fun waitForAvailableRide' 'API-result polling loop must not block the next swipe'
+
+assert_match 'fun recoverReserveScreen' 'missing pre-swipe reserve-screen guard'
+
+guard_line=$(search_line 'if \(recoverReserveScreen\(\)\) break')
+left_line=$(search_line '^    goLeft\(\)')
+
+if [[ -z "$guard_line" || -z "$left_line" || "$guard_line" -ge "$left_line" ]]; then
+    print -u2 'FAIL: reserve-screen guard must run before swiping'
+    exit 1
+fi
+
+passed=$((passed + 1))
 
 print "PASS: $passed main flow invariants"
 

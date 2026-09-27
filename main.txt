@@ -8,6 +8,7 @@ var btnConfirmParam = FParam.timeout(500).sRate(20).mScore(0.85)
 var searchAreaClickParam = FParam.timeout(1200).mScore(0.85)
 var swipeSettleDelay = 200
 var instantClick = CParam.waitNext(0)
+var reserveAttempts = 4
 
 fun goLeft() {
     var path = [SwipePoint(Point(750, 1000), 0, 20), SwipePoint(Point(500, 1000), 120, 20)]
@@ -20,13 +21,30 @@ fun goRight() {
 }
 
 fun completeReservation() {
-    if (!popupRegion.click("btn_reserve", btnReserveParam, instantClick))
+    var attempt = 0
+
+    while (attempt < reserveAttempts) {
+        if (popupRegion.click("btn_reserve", btnReserveParam, instantClick))
+            if (popupRegion.click("btn_reserve_confirm", btnConfirmParam, instantClick))
+                return true
+
+        if (popupRegion.click("btn_reserve_confirm", priorityRideParam, instantClick))
+            return true
+
+        attempt = attempt + 1
+    }
+
+    return false
+}
+
+fun recoverReserveScreen() {
+    if (!popupRegion.click("btn_reserve", priorityRideParam, instantClick))
         return false
 
-    if (!popupRegion.click("btn_reserve_confirm", btnConfirmParam, instantClick))
-        return false
+    if (popupRegion.click("btn_reserve_confirm", btnConfirmParam, instantClick))
+        return true
 
-    return true
+    return completeReservation()
 }
 
 fun clickSearchAreaAfterSwipe() {
@@ -49,6 +67,8 @@ fun scanAfterSwipe() {
 }
 
 while (true) {
+    if (recoverReserveScreen()) break
+    
     goRight()
     if (scanAfterSwipe()) break
 
