@@ -47,7 +47,7 @@ assert_match 'var postSearchRideParam = FParam.timeout\(700\)' 'missing combined
 assert_match 'var btnReserveParam = FParam.timeout\(500\)' 'reserve timeout is out of sync'
 assert_match 'var btnConfirmParam = FParam.timeout\(500\)' 'confirm timeout is out of sync'
 assert_match 'var searchAreaClickParam = FParam.timeout\(1200\)' 'Search Area match window is out of sync'
-assert_match 'var searchAreaRegion = Region.deviceReg\(\)\.middle\(\)' 'Search Area must use the middle region'
+assert_match 'var searchAreaRegion = Region\.deviceReg\(\)$' 'Search Area must scan the whole screen (the button moves with the ride panel)'
 assert_match 'searchAreaRegion\.click\("search_this_area"' 'Search Area must use its dedicated region'
 assert_not_match 'popupRegion\.find\(' 'redundant find() calls must be eliminated in favor of direct click()'
 assert_not_match 'wait\(apiResultDelay\)' 'blind API wait delay must be eliminated in favor of combined timeout'

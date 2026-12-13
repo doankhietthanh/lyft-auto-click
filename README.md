@@ -75,8 +75,9 @@ instantClick = waitNext 0 ms
 - Guard trước mỗi lần vuốt: `recoverReserveScreen()` dò `btn_reserve` 50 ms; nếu
   vẫn đang kẹt ở màn chi tiết thì bấm Reserve/Confirm tiếp thay vì vuốt.
 - Tất cả thao tác tìm/nhấn yêu cầu điểm tương đồng tối thiểu 0.85.
-- `search_this_area` dùng vùng riêng `Region.deviceReg().middle()`, tức khu
-  vực trung tâm màn hình.
+- `search_this_area` dùng vùng riêng `searchAreaRegion = Region.deviceReg()`
+  (toàn màn hình): nút này đổi vị trí theo panel danh sách ride (khoảng y 970 khi
+  panel mở, y 1620 khi panel thu gọn, trên màn 1080×2340).
 - `new_available_rides`, `btn_reserve`, và `btn_reserve_confirm` dùng
   `Region.deviceReg().bottom()`.
 
