@@ -1,0 +1,1 @@
+  topResumedActivity=ActivityRecord{1 u0 com.example.driver/.MainActivity t12}

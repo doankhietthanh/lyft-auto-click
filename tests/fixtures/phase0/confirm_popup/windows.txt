@@ -1,0 +1,6 @@
+WINDOW MANAGER WINDOWS (dumpsys window windows)
+  Window #0 Window{abc u0 com.example.driver/com.example.driver.MainActivity}:
+    mAttrs={(0,0)(fillxfill) sim={adjust=resize} ty=BASE_APPLICATION fmt=TRANSPARENT
+      fl=LAYOUT_IN_SCREEN SECURE HARDWARE_ACCELERATED}
+  Window #1 Window{def u0 com.android.systemui/StatusBar}:
+    mAttrs={fl=NOT_FOCUSABLE}

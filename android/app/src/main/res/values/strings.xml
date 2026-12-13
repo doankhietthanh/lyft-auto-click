@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lyft Auto Click</string>
+    <string name="service_label">Lyft Auto Click</string>
+    <string name="service_description">Đọc màn hình Lyft Driver (Scheduled Rides) và tự động swipe, Search this area, mở ride, Reserve và xác nhận. Chỉ thao tác khi Lyft đang ở trên cùng và bạn đã bấm Start trên nút nổi.</string>
+</resources>
